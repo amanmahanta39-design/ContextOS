@@ -1,0 +1,9 @@
+groq
+qdrant-client
+sentence-transformers
+pydantic
+python-dotenv
+numpy
+pypdf
+tiktoken
+pytest

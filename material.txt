@@ -1,0 +1,151 @@
+Fictional engineering handbook (test data only).
+
+The Atlas service
+The Atlas service handles user logins for the company. Arjun is the current lead for Atlas and approves every change to it. It stores its records in MySQL and listens on port 4100.
+A request to Atlas times out after 55 seconds, and the client retries it at most 2 times before raising an alert. Releases of Atlas happen every Monday after the morning review, never during a public holiday.
+Logs from Atlas are kept for 115 days and are then deleted. When Atlas fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Atlas data format needs a written migration note and a tested rollback step. New team members should shadow one release of Atlas before doing it alone.
+
+The Beacon service
+The Beacon service handles invoice printing for the company. Sana is the current lead for Beacon and approves every change to it. It stores its records in PostgreSQL and listens on port 4107.
+A request to Beacon times out after 51 seconds, and the client retries it at most 2 times before raising an alert. Releases of Beacon happen every Friday after the morning review, never during a public holiday.
+Logs from Beacon are kept for 74 days and are then deleted. When Beacon fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Beacon data format needs a written migration note and a tested rollback step. New team members should shadow one release of Beacon before doing it alone.
+
+The Cedar service
+The Cedar service handles search indexing for the company. Kabir is the current lead for Cedar and approves every change to it. It stores its records in PostgreSQL and listens on port 4114.
+A request to Cedar times out after 16 seconds, and the client retries it at most 5 times before raising an alert. Releases of Cedar happen every Thursday after the morning review, never during a public holiday.
+Logs from Cedar are kept for 18 days and are then deleted. When Cedar fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Cedar data format needs a written migration note and a tested rollback step. New team members should shadow one release of Cedar before doing it alone.
+
+The Delta service
+The Delta service handles email delivery for the company. Kabir is the current lead for Delta and approves every change to it. It stores its records in PostgreSQL and listens on port 4121.
+A request to Delta times out after 75 seconds, and the client retries it at most 2 times before raising an alert. Releases of Delta happen every Thursday after the morning review, never during a public holiday.
+Logs from Delta are kept for 115 days and are then deleted. When Delta fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Delta data format needs a written migration note and a tested rollback step. New team members should shadow one release of Delta before doing it alone.
+
+The Ember service
+The Ember service handles file uploads for the company. Vikram is the current lead for Ember and approves every change to it. It stores its records in PostgreSQL and listens on port 4128.
+A request to Ember times out after 33 seconds, and the client retries it at most 2 times before raising an alert. Releases of Ember happen every Friday after the morning review, never during a public holiday.
+Logs from Ember are kept for 83 days and are then deleted. When Ember fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Ember data format needs a written migration note and a tested rollback step. New team members should shadow one release of Ember before doing it alone.
+
+The Falcon service
+The Falcon service handles report exports for the company. Vikram is the current lead for Falcon and approves every change to it. It stores its records in MongoDB and listens on port 4135.
+A request to Falcon times out after 11 seconds, and the client retries it at most 2 times before raising an alert. Releases of Falcon happen every Tuesday after the morning review, never during a public holiday.
+Logs from Falcon are kept for 81 days and are then deleted. When Falcon fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Falcon data format needs a written migration note and a tested rollback step. New team members should shadow one release of Falcon before doing it alone.
+
+The Garnet service
+The Garnet service handles payment retries for the company. Manoj is the current lead for Garnet and approves every change to it. It stores its records in MySQL and listens on port 4142.
+A request to Garnet times out after 42 seconds, and the client retries it at most 3 times before raising an alert. Releases of Garnet happen every Thursday after the morning review, never during a public holiday.
+Logs from Garnet are kept for 79 days and are then deleted. When Garnet fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Garnet data format needs a written migration note and a tested rollback step. New team members should shadow one release of Garnet before doing it alone.
+
+The Harbor service
+The Harbor service handles image resizing for the company. Ravi is the current lead for Harbor and approves every change to it. It stores its records in SQLite and listens on port 4149.
+A request to Harbor times out after 44 seconds, and the client retries it at most 8 times before raising an alert. Releases of Harbor happen every Friday after the morning review, never during a public holiday.
+Logs from Harbor are kept for 97 days and are then deleted. When Harbor fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Harbor data format needs a written migration note and a tested rollback step. New team members should shadow one release of Harbor before doing it alone.
+
+The Indigo service
+The Indigo service handles audit logging for the company. Meera is the current lead for Indigo and approves every change to it. It stores its records in PostgreSQL and listens on port 4156.
+A request to Indigo times out after 79 seconds, and the client retries it at most 7 times before raising an alert. Releases of Indigo happen every Friday after the morning review, never during a public holiday.
+Logs from Indigo are kept for 34 days and are then deleted. When Indigo fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Indigo data format needs a written migration note and a tested rollback step. New team members should shadow one release of Indigo before doing it alone.
+
+The Juniper service
+The Juniper service handles chat messages for the company. Arjun is the current lead for Juniper and approves every change to it. It stores its records in PostgreSQL and listens on port 4163.
+A request to Juniper times out after 75 seconds, and the client retries it at most 6 times before raising an alert. Releases of Juniper happen every Monday after the morning review, never during a public holiday.
+Logs from Juniper are kept for 17 days and are then deleted. When Juniper fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Juniper data format needs a written migration note and a tested rollback step. New team members should shadow one release of Juniper before doing it alone.
+
+The Kestrel service
+The Kestrel service handles calendar sync for the company. Vikram is the current lead for Kestrel and approves every change to it. It stores its records in MySQL and listens on port 4170.
+A request to Kestrel times out after 68 seconds, and the client retries it at most 5 times before raising an alert. Releases of Kestrel happen every Friday after the morning review, never during a public holiday.
+Logs from Kestrel are kept for 109 days and are then deleted. When Kestrel fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Kestrel data format needs a written migration note and a tested rollback step. New team members should shadow one release of Kestrel before doing it alone.
+
+The Lantern service
+The Lantern service handles price updates for the company. Arjun is the current lead for Lantern and approves every change to it. It stores its records in MongoDB and listens on port 4177.
+A request to Lantern times out after 79 seconds, and the client retries it at most 4 times before raising an alert. Releases of Lantern happen every Thursday after the morning review, never during a public holiday.
+Logs from Lantern are kept for 48 days and are then deleted. When Lantern fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Lantern data format needs a written migration note and a tested rollback step. New team members should shadow one release of Lantern before doing it alone.
+
+The Meadow service
+The Meadow service handles order tracking for the company. Kabir is the current lead for Meadow and approves every change to it. It stores its records in MySQL and listens on port 4184.
+A request to Meadow times out after 94 seconds, and the client retries it at most 2 times before raising an alert. Releases of Meadow happen every Tuesday after the morning review, never during a public holiday.
+Logs from Meadow are kept for 83 days and are then deleted. When Meadow fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Meadow data format needs a written migration note and a tested rollback step. New team members should shadow one release of Meadow before doing it alone.
+
+The Nimbus service
+The Nimbus service handles password resets for the company. Nisha is the current lead for Nimbus and approves every change to it. It stores its records in SQLite and listens on port 4191.
+A request to Nimbus times out after 68 seconds, and the client retries it at most 7 times before raising an alert. Releases of Nimbus happen every Wednesday after the morning review, never during a public holiday.
+Logs from Nimbus are kept for 67 days and are then deleted. When Nimbus fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Nimbus data format needs a written migration note and a tested rollback step. New team members should shadow one release of Nimbus before doing it alone.
+
+The Orchid service
+The Orchid service handles video transcoding for the company. Nisha is the current lead for Orchid and approves every change to it. It stores its records in SQLite and listens on port 4198.
+A request to Orchid times out after 14 seconds, and the client retries it at most 6 times before raising an alert. Releases of Orchid happen every Monday after the morning review, never during a public holiday.
+Logs from Orchid are kept for 63 days and are then deleted. When Orchid fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Orchid data format needs a written migration note and a tested rollback step. New team members should shadow one release of Orchid before doing it alone.
+
+The Pebble service
+The Pebble service handles data backups for the company. Meera is the current lead for Pebble and approves every change to it. It stores its records in Redis and listens on port 4205.
+A request to Pebble times out after 24 seconds, and the client retries it at most 5 times before raising an alert. Releases of Pebble happen every Thursday after the morning review, never during a public holiday.
+Logs from Pebble are kept for 15 days and are then deleted. When Pebble fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Pebble data format needs a written migration note and a tested rollback step. New team members should shadow one release of Pebble before doing it alone.
+
+The Quartz service
+The Quartz service handles push alerts for the company. Divya is the current lead for Quartz and approves every change to it. It stores its records in PostgreSQL and listens on port 4212.
+A request to Quartz times out after 76 seconds, and the client retries it at most 8 times before raising an alert. Releases of Quartz happen every Friday after the morning review, never during a public holiday.
+Logs from Quartz are kept for 114 days and are then deleted. When Quartz fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Quartz data format needs a written migration note and a tested rollback step. New team members should shadow one release of Quartz before doing it alone.
+
+The Raven service
+The Raven service handles coupon checks for the company. Arjun is the current lead for Raven and approves every change to it. It stores its records in Redis and listens on port 4219.
+A request to Raven times out after 93 seconds, and the client retries it at most 6 times before raising an alert. Releases of Raven happen every Wednesday after the morning review, never during a public holiday.
+Logs from Raven are kept for 73 days and are then deleted. When Raven fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Raven data format needs a written migration note and a tested rollback step. New team members should shadow one release of Raven before doing it alone.
+
+The Saffron service
+The Saffron service handles tax estimates for the company. Vikram is the current lead for Saffron and approves every change to it. It stores its records in MongoDB and listens on port 4226.
+A request to Saffron times out after 13 seconds, and the client retries it at most 4 times before raising an alert. Releases of Saffron happen every Monday after the morning review, never during a public holiday.
+Logs from Saffron are kept for 70 days and are then deleted. When Saffron fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Saffron data format needs a written migration note and a tested rollback step. New team members should shadow one release of Saffron before doing it alone.
+
+The Tundra service
+The Tundra service handles map lookups for the company. Imran is the current lead for Tundra and approves every change to it. It stores its records in Cassandra and listens on port 4233.
+A request to Tundra times out after 13 seconds, and the client retries it at most 7 times before raising an alert. Releases of Tundra happen every Monday after the morning review, never during a public holiday.
+Logs from Tundra are kept for 99 days and are then deleted. When Tundra fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Tundra data format needs a written migration note and a tested rollback step. New team members should shadow one release of Tundra before doing it alone.
+
+The Umber service
+The Umber service handles review moderation for the company. Nisha is the current lead for Umber and approves every change to it. It stores its records in Cassandra and listens on port 4240.
+A request to Umber times out after 78 seconds, and the client retries it at most 4 times before raising an alert. Releases of Umber happen every Thursday after the morning review, never during a public holiday.
+Logs from Umber are kept for 101 days and are then deleted. When Umber fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Umber data format needs a written migration note and a tested rollback step. New team members should shadow one release of Umber before doing it alone.
+
+The Violet service
+The Violet service handles stock counts for the company. Priya is the current lead for Violet and approves every change to it. It stores its records in Cassandra and listens on port 4247.
+A request to Violet times out after 49 seconds, and the client retries it at most 5 times before raising an alert. Releases of Violet happen every Monday after the morning review, never during a public holiday.
+Logs from Violet are kept for 55 days and are then deleted. When Violet fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Violet data format needs a written migration note and a tested rollback step. New team members should shadow one release of Violet before doing it alone.
+
+The Willow service
+The Willow service handles session storage for the company. Meera is the current lead for Willow and approves every change to it. It stores its records in SQLite and listens on port 4254.
+A request to Willow times out after 19 seconds, and the client retries it at most 2 times before raising an alert. Releases of Willow happen every Thursday after the morning review, never during a public holiday.
+Logs from Willow are kept for 37 days and are then deleted. When Willow fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Willow data format needs a written migration note and a tested rollback step. New team members should shadow one release of Willow before doing it alone.
+
+The Xenon service
+The Xenon service handles usage metering for the company. Kavya is the current lead for Xenon and approves every change to it. It stores its records in Redis and listens on port 4261.
+A request to Xenon times out after 21 seconds, and the client retries it at most 5 times before raising an alert. Releases of Xenon happen every Tuesday after the morning review, never during a public holiday.
+Logs from Xenon are kept for 60 days and are then deleted. When Xenon fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Xenon data format needs a written migration note and a tested rollback step. New team members should shadow one release of Xenon before doing it alone.
+
+The Yarrow service
+The Yarrow service handles address checks for the company. Ananya is the current lead for Yarrow and approves every change to it. It stores its records in MongoDB and listens on port 4268.
+A request to Yarrow times out after 15 seconds, and the client retries it at most 5 times before raising an alert. Releases of Yarrow happen every Tuesday after the morning review, never during a public holiday.
+Logs from Yarrow are kept for 61 days and are then deleted. When Yarrow fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Yarrow data format needs a written migration note and a tested rollback step. New team members should shadow one release of Yarrow before doing it alone.
+
+The Zephyr service
+The Zephyr service handles PDF signing for the company. Sana is the current lead for Zephyr and approves every change to it. It stores its records in Redis and listens on port 4275.
+A request to Zephyr times out after 22 seconds, and the client retries it at most 8 times before raising an alert. Releases of Zephyr happen every Thursday after the morning review, never during a public holiday.
+Logs from Zephyr are kept for 80 days and are then deleted. When Zephyr fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Zephyr data format needs a written migration note and a tested rollback step. New team members should shadow one release of Zephyr before doing it alone.
+
+The Aspen service
+The Aspen service handles spam filtering for the company. Nisha is the current lead for Aspen and approves every change to it. It stores its records in Cassandra and listens on port 4282.
+A request to Aspen times out after 58 seconds, and the client retries it at most 7 times before raising an alert. Releases of Aspen happen every Wednesday after the morning review, never during a public holiday.
+Logs from Aspen are kept for 58 days and are then deleted. When Aspen fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Aspen data format needs a written migration note and a tested rollback step. New team members should shadow one release of Aspen before doing it alone.
+
+The Breeze service
+The Breeze service handles language detection for the company. Kabir is the current lead for Breeze and approves every change to it. It stores its records in MySQL and listens on port 4289.
+A request to Breeze times out after 15 seconds, and the client retries it at most 3 times before raising an alert. Releases of Breeze happen every Tuesday after the morning review, never during a public holiday.
+Logs from Breeze are kept for 39 days and are then deleted. When Breeze fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Breeze data format needs a written migration note and a tested rollback step. New team members should shadow one release of Breeze before doing it alone.
+
+The Copper service
+The Copper service handles shipment labels for the company. Divya is the current lead for Copper and approves every change to it. It stores its records in MySQL and listens on port 4296.
+A request to Copper times out after 6 seconds, and the client retries it at most 8 times before raising an alert. Releases of Copper happen every Thursday after the morning review, never during a public holiday.
+Logs from Copper are kept for 85 days and are then deleted. When Copper fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Copper data format needs a written migration note and a tested rollback step. New team members should shadow one release of Copper before doing it alone.
+
+The Dune service
+The Dune service handles feedback surveys for the company. Meera is the current lead for Dune and approves every change to it. It stores its records in Redis and listens on port 4303.
+A request to Dune times out after 41 seconds, and the client retries it at most 3 times before raising an alert. Releases of Dune happen every Monday after the morning review, never during a public holiday.
+Logs from Dune are kept for 63 days and are then deleted. When Dune fails, the on-call engineer first checks the dashboard, then reads the recent logs, and only then restarts the process. Any change to the Dune data format needs a written migration note and a tested rollback step. New team members should shadow one release of Dune before doing it alone.

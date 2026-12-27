@@ -1,0 +1,15 @@
+Which port does the Atlas service listen on? | 4100
+Who is the lead for the Cedar service? | Kabir
+Which database does the Delta service use? | PostgreSQL
+After how many seconds does a request to Falcon time out? | 11
+On which day is Harbor released? | Friday
+For how many days are Juniper logs kept? | 17
+At most how many times does the client retry a request to Lantern? | 4
+Which port does the Nimbus service listen on? | 4191
+Which database does the Pebble service use? | Redis
+Who is the lead for the Saffron service? | Vikram
+After how many seconds does a request to Umber time out? | 78
+For how many days are Xenon logs kept? | 60
+On which day is Zephyr released? | Thursday
+At most how many times does the client retry a request to Breeze? | 3
+Which port does the Dune service listen on? | 4303
