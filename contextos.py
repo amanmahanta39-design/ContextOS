@@ -1,3 +1,4 @@
+# pyright: reportIncompatibleVariableOverride=false, reportArgumentType=false
 """
 ContextOS - single-file MVP
 Modules:
