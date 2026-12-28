@@ -1,4 +1,3 @@
-# pyright: reportIncompatibleVariableOverride=false, reportArgumentType=false
 """
 ContextOS - single-file MVP
 Modules:
@@ -1337,6 +1336,30 @@ class ContextAssembly:
 # ContextOS Orchestrator - connects the six modules
 # ---------------------------------------------------------------------------
 
+STAGE_WORDS = {
+    "verify": r"\b(verify|check|confirm|validate|test whether)\b",
+    "plan": r"\b(plan|design|outline|roadmap|steps|approach)\b",
+    "locate": r"\b(find|search|locate|where|list)\b",
+}
+
+
+def detect_stage(query: str) -> str:
+    """Rule-based stage detection; 'execute' when nothing else matches."""
+    for stage, pattern in STAGE_WORDS.items():
+        if re.search(pattern, query, re.I):
+            return stage
+    return "execute"
+
+
+def adaptive_budget(query: str, intent: str, stage: str) -> int:
+    """More room for broad tasks, less for short questions."""
+    if intent in ("summarization", "comparison") or stage in ("plan", "verify"):
+        return DEFAULT_CONTEXT_BUDGET
+    if len(query.split()) <= 15:
+        return min(1500, DEFAULT_CONTEXT_BUDGET)
+    return min(2500, DEFAULT_CONTEXT_BUDGET)
+
+
 class ContextOS:
     def __init__(self):
         self.llm = GroqLLM()
@@ -1359,8 +1382,8 @@ class ContextOS:
         user_query: str,
         *,
         current_context: str = "",
-        stage: str = "execute",
-        token_budget: int = DEFAULT_CONTEXT_BUDGET,
+        stage: Optional[str] = None,
+        token_budget: Optional[int] = None,
         top_k: int = DEFAULT_TOP_K,
         history: Optional[list[str]] = None,
     ) -> dict[str, Any]:
@@ -1389,6 +1412,10 @@ class ContextOS:
             sufficiency = self.sufficiency.check(user_query, current_context)
         else:  # nothing to judge yet, so don't spend an LLM call
             sufficiency = {"sufficient": False}
+        stage = stage or detect_stage(user_query)
+        token_budget = token_budget or adaptive_budget(
+            user_query, understanding.primary_intent, stage
+        )
         spec = TaskSpec(
             query=user_query,
             intent=understanding.primary_intent,
@@ -1640,6 +1667,47 @@ def run_compare(system, material, questions, rules=None):
               f"{sum(x['tokens'] for x in r)} tokens")
 
 
+class OfflineLLM:
+    """Always fails, so every module uses its non-LLM fallback."""
+
+    def complete(self, *args: Any, **kw: Any) -> str:
+        raise RuntimeError("offline")
+
+    def complete_json(self, *args: Any, **kw: Any) -> dict[str, Any]:
+        raise RuntimeError("offline")
+
+
+def run_evaluate(system, material, questions, rules=None):
+    """Retrieval hit rate and context size, without any Groq request."""
+    logger.setLevel(logging.ERROR)
+    system.store = ContextStore(system.embeddings, tempfile.mkdtemp())
+    system.retrieval.store = system.store
+    system.understanding.llm = system.compression.llm = OfflineLLM()
+    chunks = process_document(material)
+    for data in chunks:
+        system.store.store_context("documents", data)
+    rule_lines = read_lines(rules) if rules else []
+    for rule in rule_lines:
+        system.add_context("instructions", rule)
+    full = estimate_tokens("\n".join(rule_lines + [c["content"] for c in chunks]))
+    lines = read_lines(questions)
+    for budget in (500, 1000, 1500, 2500):
+        hits, kept, used = 0, 0, 0
+        for line in lines:
+            question, expected = (p.strip() for p in line.rsplit("|", 1))
+            package = system.process_request(
+                question, token_budget=budget)["context_package"]
+            texts = [i["text"] for i in package["items"]]
+            pattern = rf"(?<!\w){re.escape(expected)}(?!\w)"
+            hits += any(re.search(pattern, t, re.I) for t in texts)
+            kept += all(r in texts for r in rule_lines)
+            used += package["token_count"]
+        n = len(lines)
+        print(f"budget {budget}: answer in context {hits}/{n}, "
+              f"all rules kept {kept}/{n}, average context {used // n} tokens "
+              f"(full: about {full})")
+
+
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
@@ -1682,9 +1750,9 @@ def build_parser() -> argparse.ArgumentParser:
     ask.add_argument("--current-context", default="")
     ask.add_argument(
         "--stage", choices=["plan", "locate", "execute", "verify"],
-        default="execute"
+        default=None, help="Detected from the query if omitted."
     )
-    ask.add_argument("--budget", type=int, default=DEFAULT_CONTEXT_BUDGET)
+    ask.add_argument("--budget", type=int, default=None)
     ask.add_argument("--top-k", type=int, default=DEFAULT_TOP_K)
 
     chat = sub.add_parser("chat", help="Talk to the agent.")
@@ -1719,6 +1787,11 @@ def build_parser() -> argparse.ArgumentParser:
     comp.add_argument("questions")
     comp.add_argument("rules", nargs="?")
 
+    ev = sub.add_parser("evaluate", help="Offline retrieval check, no Groq.")
+    ev.add_argument("material")
+    ev.add_argument("questions")
+    ev.add_argument("rules", nargs="?")
+
     return parser
 
 
@@ -1731,6 +1804,10 @@ def main() -> None:
         return
 
     system = ContextOS()
+
+    if args.command == "evaluate":
+        run_evaluate(system, args.material, args.questions, args.rules)
+        return
 
     if args.command == "compare":
         run_compare(system, args.material, args.questions, args.rules)

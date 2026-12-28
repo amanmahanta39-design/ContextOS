@@ -31,14 +31,14 @@ Protected records are never compressed or dropped, so the context can exceed the
 
 | Capability | Status |
 |---|---|
-| Understand objective and stage | Intent detected; stage is set manually |
+| Understand objective and stage | Intent detected; stage detected by keyword rules |
 | Retrieve from multiple sources | Done |
 | Rank by relevance | Done |
 | Remove redundancy | Done (exact and contained duplicates) |
 | Compress without losing facts | Partial: validated by checks, retention not measured |
 | Keep instructions and constraints | Done (pinned) |
 | Update context as tasks progress | Partial: rebuilt for each request |
-| Adapt budgets to models and tasks | Partial: set by the user, not automatic |
+| Adapt budgets to models and tasks | Partial: rule-based by task, not by model |
 
 ## Reranking
 
@@ -85,7 +85,7 @@ python contextos.py ask --query "When is the project deadline?"
 python contextos.py chat
 ```
 
-`ask` returns the selected context as JSON. `chat` also answers. Other commands: `search`, `history`, `update`, `rollback`, `delete`. Options for `ask` include `--stage`, `--budget` (default 3500) and `--top-k`.
+`ask` returns the selected context as JSON. `chat` also answers. Other commands: `search`, `history`, `update`, `rollback`, `delete`. Options for `ask` include `--stage`, `--budget` (chosen from the task if omitted, up to 3500) and `--top-k`.
 
 ## Full-context comparison
 
@@ -108,6 +108,14 @@ This shows **no meaningful token saving**. The run is too small to draw a genera
 
 Not yet measured: information retention, retrieval relevance, performance on multi-step tasks and accuracy at different budgets.
 
+## Offline evaluation
+
+```bash
+python contextos.py evaluate material.txt questions.txt rules.txt
+```
+
+At four budgets, this reports whether the expected answer text is in the selected context, whether the rules were kept, and the context size. It uses no Groq requests. It does not measure answer accuracy or ContextOS's own LLM token cost.
+
 ## Tests
 
 ```bash
@@ -118,8 +126,8 @@ The tests use stand-ins for Groq and the embedding model. They check pipeline lo
 
 ## Limitations
 
-- Stage is not detected automatically; `chat` always uses `execute`.
-- The token budget does not adapt to the model or task.
+- Stage detection uses simple keyword rules.
+- The token budget adapts to the task, not to the model.
 - Groq calls add token cost and are subject to rate limits.
 
 ## AI tools declaration
