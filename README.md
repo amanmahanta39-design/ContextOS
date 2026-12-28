@@ -108,6 +108,23 @@ ContextOS used **about 55% fewer tokens** with the same score. The token totals 
 
 This is a small **synthetic test**: the material is made up and regularly structured, each question asks for a single fact, and correctness is keyword matching. It does not show that the same saving holds on real documents or multi-step tasks. Savings also vary by question; at least one used about as many tokens as full context.
 
+### Second test: library documentation
+
+10 questions on about 2,500 words of Python standard library docstrings (`real.txt`, `real_q.txt`), with the same model and date:
+
+| Method | Correct | Total tokens |
+|---|---|---|
+| Full context | 9/10 | 47,759 |
+| ContextOS | 8/10 | 36,936 |
+
+On this messier text, ContextOS used **about 23% fewer tokens** but scored one answer lower. Scores are the script's keyword matching. During the run, some compression calls failed and were retried, which added tokens; at least one question used about 9,000.
+
+To reproduce:
+
+```bash
+python contextos.py compare real.txt real_q.txt rules.txt
+```
+
 Not yet measured: information retention, retrieval relevance, performance on multi-step tasks and accuracy at different budgets.
 
 ## Offline evaluation

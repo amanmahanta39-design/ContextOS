@@ -1,0 +1,10 @@
+What is the default cutoff used by difflib.get_close_matches? | 0.6
+Does heappop give back the biggest or the smallest item? | smallest
+What text does textwrap.shorten add at the end when it has to cut a string? | [...]
+How do you empty the cache of a function decorated with lru_cache? | cache_clear
+If several values are equally common, which one does statistics.mode return? | first
+I want to copy a file together with its metadata. Which shutil function should I use? | copy2
+What error do you get when you ask for the mean of an empty list? | StatisticsError
+For get_close_matches and textwrap.shorten, what are the default cutoff and the placeholder? | 0.6
+In which year was the heapq module first released? | do not know
+How much does a licence for the shutil module cost? | do not know

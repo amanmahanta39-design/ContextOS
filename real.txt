@@ -1,0 +1,486 @@
+Module heapq
+Heap queue algorithm (a.k.a. priority queue).
+
+Heaps are arrays for which a[k] <= a[2*k+1] and a[k] <= a[2*k+2] for
+all k, counting elements from 0.  For the sake of comparison,
+non-existing elements are considered to be infinite.  The interesting
+property of a heap is that a[0] is always its smallest element.
+
+Usage:
+
+heap = []            # creates an empty heap
+heappush(heap, item) # pushes a new item on the heap
+item = heappop(heap) # pops the smallest item from the heap
+item = heap[0]       # smallest item on the heap without popping it
+heapify(x)           # transforms list into a heap, in-place, in linear time
+item = heappushpop(heap, item) # pushes a new item and then returns
+                               # the smallest item; the heap size is unchanged
+item = heapreplace(heap, item) # pops and returns smallest item, and adds
+                               # new item; the heap size is unchanged
+
+Our API differs from textbook heap algorithms as follows:
+
+- We use 0-based indexing.  This makes the relationship between the
+  index for a node and the indexes for its children slightly less
+  obvious, but is more suitable since Python uses 0-based indexing.
+
+- Our heappop() method returns the smallest item, not the largest.
+
+These two make it possible to view the heap as a regular Python list
+without surprises: heap[0] is the smallest item, and heap.sort()
+maintains the heap invariant!
+
+heapq.heappush
+Push item onto heap, maintaining the heap invariant.
+
+heapq.heappop
+Pop the smallest item off the heap, maintaining the heap invariant.
+
+heapq.heapreplace
+Pop and return the current smallest value, and add the new item.
+
+This is more efficient than heappop() followed by heappush(), and can be
+more appropriate when using a fixed-size heap.  Note that the value
+returned may be larger than item!  That constrains reasonable uses of
+this routine unless written as part of a conditional replacement:
+
+    if item > heap[0]:
+        item = heapreplace(heap, item)
+
+heapq.heappushpop
+Push item on the heap, then pop and return the smallest item from the heap.
+
+The combined action runs more efficiently than heappush() followed by
+a separate call to heappop().
+
+heapq.nlargest
+Find the n largest elements in a dataset.
+
+Equivalent to:  sorted(iterable, key=key, reverse=True)[:n]
+
+heapq.merge
+Merge multiple sorted inputs into a single sorted output.
+
+Similar to sorted(itertools.chain(*iterables)) but returns a generator,
+does not pull the data into memory all at once, and assumes that each of
+the input streams is already sorted (smallest to largest).
+
+>>> list(merge([1,3,5,7], [0,2,4,8], [5,10,15,20], [], [25]))
+[0, 1, 2, 3, 4, 5, 5, 7, 8, 10, 15, 20, 25]
+
+If *key* is not None, applies a key function to each element to determine
+its sort order.
+
+>>> list(merge(['dog', 'horse'], ['cat', 'fish', 'kangaroo'], key=len))
+['dog', 'cat', 'fish', 'horse', 'kangaroo']
+
+Module bisect
+Bisection algorithms.
+
+bisect.bisect_left
+Return the index where to insert item x in list a, assuming a is sorted.
+
+The return value i is such that all e in a[:i] have e < x, and all e in
+a[i:] have e >= x.  So if x already appears in the list, a.insert(i, x) will
+insert just before the leftmost x already there.
+
+Optional args lo (default 0) and hi (default len(a)) bound the
+slice of a to be searched.
+
+A custom key function can be supplied to customize the sort order.
+
+bisect.bisect_right
+Return the index where to insert item x in list a, assuming a is sorted.
+
+The return value i is such that all e in a[:i] have e <= x, and all e in
+a[i:] have e > x.  So if x already appears in the list, a.insert(i, x) will
+insert just after the rightmost x already there.
+
+Optional args lo (default 0) and hi (default len(a)) bound the
+slice of a to be searched.
+
+A custom key function can be supplied to customize the sort order.
+
+bisect.insort_right
+Insert item x in list a, and keep it sorted assuming a is sorted.
+
+If x is already in a, insert it to the right of the rightmost x.
+
+Optional args lo (default 0) and hi (default len(a)) bound the
+slice of a to be searched.
+
+A custom key function can be supplied to customize the sort order.
+
+Module textwrap
+Text wrapping and filling.
+
+textwrap.wrap
+Wrap a single paragraph of text, returning a list of wrapped lines.
+
+Reformat the single paragraph in 'text' so it fits in lines of no
+more than 'width' columns, and return a list of wrapped lines.  By
+default, tabs in 'text' are expanded with string.expandtabs(), and
+all other whitespace characters (including newline) are converted to
+space.  See TextWrapper class for available keyword args to customize
+wrapping behaviour.
+
+textwrap.fill
+Fill a single paragraph of text, returning a new string.
+
+Reformat the single paragraph in 'text' to fit in lines of no more
+than 'width' columns, and return a new string containing the entire
+wrapped paragraph.  As with wrap(), tabs are expanded and other
+whitespace characters converted to space.  See TextWrapper class for
+available keyword args to customize wrapping behaviour.
+
+textwrap.shorten
+Collapse and truncate the given text to fit in the given width.
+
+The text first has its whitespace collapsed.  If it then fits in
+the *width*, it is returned as is.  Otherwise, as many words
+as possible are joined and then the placeholder is appended::
+
+    >>> textwrap.shorten("Hello  world!", width=12)
+    'Hello world!'
+    >>> textwrap.shorten("Hello  world!", width=11)
+    'Hello [...]'
+
+textwrap.dedent
+Remove any common leading whitespace from every line in `text`.
+
+This can be used to make triple-quoted strings line up with the left
+edge of the display, while still presenting them in the source code
+in indented form.
+
+Note that tabs and spaces are both treated as whitespace, but they
+are not equal: the lines "  hello" and "\thello" are
+considered to have no common leading whitespace.
+
+Entirely blank lines are normalized to a newline character.
+
+Module difflib
+Module difflib -- helpers for computing deltas between objects.
+
+Function get_close_matches(word, possibilities, n=3, cutoff=0.6):
+    Use SequenceMatcher to return list of the best "good enough" matches.
+
+Function context_diff(a, b):
+    For two lists of strings, return a delta in context diff format.
+
+Function ndiff(a, b):
+    Return a delta: the difference between `a` and `b` (lists of strings).
+
+Function restore(delta, which):
+    Return one of the two sequences that generated an ndiff delta.
+
+Function unified_diff(a, b):
+    For two lists of strings, return a delta in unified diff format.
+
+Class SequenceMatcher:
+    A flexible class for comparing pairs of sequences of any type.
+
+Class Differ:
+    For producing human-readable deltas from sequences of lines of text.
+
+Class HtmlDiff:
+    For producing HTML side by side comparison with change highlights.
+
+difflib.get_close_matches
+Use SequenceMatcher to return list of the best "good enough" matches.
+
+word is a sequence for which close matches are desired (typically a
+string).
+
+possibilities is a list of sequences against which to match word
+(typically a list of strings).
+
+Optional arg n (default 3) is the maximum number of close matches to
+return.  n must be > 0.
+
+Optional arg cutoff (default 0.6) is a float in [0, 1].  Possibilities
+that don't score at least that similar to word are ignored.
+
+The best (no more than n) matches among the possibilities are returned
+in a list, sorted by similarity score, most similar first.
+
+>>> get_close_matches("appel", ["ape", "apple", "peach", "puppy"])
+['apple', 'ape']
+>>> import keyword as _keyword
+>>> get_close_matches("wheel", _keyword.kwlist)
+['while']
+>>> get_close_matches("Apple", _keyword.kwlist)
+[]
+>>> get_close_matches("accept", _keyword.kwlist)
+['except']
+
+difflib.unified_diff
+Compare two sequences of lines; generate the delta as a unified diff.
+
+Unified diffs are a compact way of showing line changes and a few
+lines of context.  The number of context lines is set by 'n' which
+defaults to three.
+
+By default, the diff control lines (those with ---, +++, or @@) are
+created with a trailing newline.  This is helpful so that inputs
+created from file.readlines() result in diffs that are suitable for
+file.writelines() since both the inputs and outputs have trailing
+newlines.
+
+For inputs that do not have trailing newlines, set the lineterm
+argument to "" so that the output will be uniformly newline free.
+
+The unidiff format normally has a header for filenames and modification
+times.  Any or all of these may be specified using strings for
+'fromfile', 'tofile', 'fromfiledate', and 'tofiledate'.
+The modification times are normally expressed in the ISO 8601 format.
+
+Example:
+
+>>> for line in unified_diff('one two three four'.split(),
+...             'zero one tree four'.split(), 'Original', 'Current',
+...             '2005-01-26 23:30:50', '2010-04-02 10:20:52',
+...             lineterm=''):
+...     print(line)                 # doctest: +NORMALIZE_WHITESPACE
+--- Original        2005-01-26 23:30:50
++++ Current         2010-04-02 10:20:52
+@@ -1,4 +1,4 @@
++zero
+ one
+-two
+-three
++tree
+ four
+
+Module shutil
+Utility functions for copying and archiving files and directory trees.
+
+XXX The functions here don't copy the resource fork or other metadata on Mac.
+
+shutil.copyfile
+Copy data from src to dst in the most efficient way possible.
+
+If follow_symlinks is not set and src is a symbolic link, a new
+symlink will be created instead of copying the file it points to.
+
+shutil.copy2
+Copy data and metadata. Return the file's destination.
+
+Metadata is copied with copystat(). Please see the copystat function
+for more information.
+
+The destination may be a directory.
+
+If follow_symlinks is false, symlinks won't be followed. This
+resembles GNU's "cp -P src dst".
+
+shutil.rmtree
+Recursively delete a directory tree.
+
+If dir_fd is not None, it should be a file descriptor open to a directory;
+path will then be relative to that directory.
+dir_fd may not be implemented on your platform.
+If it is unavailable, using it will raise a NotImplementedError.
+
+If ignore_errors is set, errors are ignored; otherwise, if onexc or
+onerror is set, it is called to handle the error with arguments (func,
+path, exc_info) where func is platform and implementation dependent;
+path is the argument to that function that caused it to fail; and
+the value of exc_info describes the exception. For onexc it is the
+exception instance, and for onerror it is a tuple as returned by
+sys.exc_info().  If ignore_errors is false and both onexc and
+onerror are None, the exception is reraised.
+
+onerror is deprecated and only remains for backwards compatibility.
+If both onerror and onexc are set, onerror is ignored and onexc is used.
+
+shutil.make_archive
+Create an archive file (eg. zip or tar).
+
+'base_name' is the name of the file to create, minus any format-specific
+extension; 'format' is the archive format: one of "zip", "tar", "gztar",
+"bztar", or "xztar".  Or any other registered format.
+
+'root_dir' is a directory that will be the root directory of the
+archive; ie. we typically chdir into 'root_dir' before creating the
+archive.  'base_dir' is the directory where we start archiving from;
+ie. 'base_dir' will be the common prefix of all files and
+directories in the archive.  'root_dir' and 'base_dir' both default
+to the current directory.  Returns the name of the archive file.
+
+'owner' and 'group' are used when creating a tar archive. By default,
+uses the current owner and group.
+
+shutil.which
+Given a command, mode, and a PATH string, return the path which
+conforms to the given mode on the PATH, or None if there is no such
+file.
+
+`mode` defaults to os.F_OK | os.X_OK. `path` defaults to the result
+of os.environ.get("PATH"), or can be overridden with a custom search
+path.
+
+shutil.disk_usage
+Return disk usage statistics about the given path.
+
+Returned value is a named tuple with attributes 'total', 'used' and
+'free', which are the amount of total, used and free space, in bytes.
+
+Module functools
+functools.py - Tools for working with functions and callable objects
+
+functools.lru_cache
+Least-recently-used cache decorator.
+
+If *maxsize* is set to None, the LRU features are disabled and the cache
+can grow without bound.
+
+If *typed* is True, arguments of different types will be cached separately.
+For example, f(3.0) and f(3) will be treated as distinct calls with
+distinct results.
+
+Arguments to the cached function must be hashable.
+
+View the cache statistics named tuple (hits, misses, maxsize, currsize)
+with f.cache_info().  Clear the cache and statistics with f.cache_clear().
+Access the underlying function with f.__wrapped__.
+
+See:  https://en.wikipedia.org/wiki/Cache_replacement_policies#Least_recently_used_(LRU)
+
+functools.cmp_to_key
+Convert a cmp= function into a key= function.
+
+mycmp
+  Function that compares two objects.
+
+functools.reduce
+reduce(function, iterable[, initial]) -> value
+
+Apply a function of two arguments cumulatively to the items of a sequence
+or iterable, from left to right, so as to reduce the iterable to a single
+value.  For example, reduce(lambda x, y: x+y, [1, 2, 3, 4, 5]) calculates
+((((1+2)+3)+4)+5).  If initial is present, it is placed before the items
+of the iterable in the calculation, and serves as a default when the
+iterable is empty.
+
+functools.total_ordering
+Class decorator that fills in missing ordering methods
+
+Module statistics
+Basic statistics module.
+
+This module provides functions for calculating statistics of data, including
+averages, variance, and standard deviation.
+
+Calculating averages
+--------------------
+
+==================  ==================================================
+Function            Description
+==================  ==================================================
+mean                Arithmetic mean (average) of data.
+fmean               Fast, floating point arithmetic mean.
+geometric_mean      Geometric mean of data.
+harmonic_mean       Harmonic mean of data.
+median              Median (middle value) of data.
+median_low          Low median of data.
+median_high         High median of data.
+median_grouped      Median, or 50th percentile, of grouped data.
+mode                Mode (most common value) of data.
+multimode           List of modes (most common values of data).
+quantiles           Divide data into intervals with equal probability.
+==================  ==================================================
+
+Calculate the arithmetic mean ("the average") of data:
+
+>>> mean([-1.0, 2.5, 3.25, 5.75])
+2.625
+
+
+Calculate the standard median of discrete data:
+
+>>> median([2, 3, 4, 5])
+3.5
+
+
+Calculate the median, or 50th percentile, of data grouped into class intervals
+centred on the data values provided. E.g. if your data points are rounded to
+the nearest whole number:
+
+>>> median_grouped([2, 2, 3, 3, 3, 4])  #doctest: +ELLIPSIS
+2.8333333333...
+
+This should be interpreted in this way:
+
+statistics.mean
+Return the sample arithmetic mean of data.
+
+>>> mean([1, 2, 3, 4, 4])
+2.8
+
+>>> from fractions import Fraction as F
+>>> mean([F(3, 7), F(1, 21), F(5, 3), F(1, 3)])
+Fraction(13, 21)
+
+>>> from decimal import Decimal as D
+>>> mean([D("0.5"), D("0.75"), D("0.625"), D("0.375")])
+Decimal('0.5625')
+
+If ``data`` is empty, StatisticsError will be raised.
+
+statistics.median
+Return the median (middle value) of numeric data.
+
+When the number of data points is odd, return the middle data point.
+When the number of data points is even, the median is interpolated by
+taking the average of the two middle values:
+
+>>> median([1, 3, 5])
+3
+>>> median([1, 3, 5, 7])
+4.0
+
+statistics.mode
+Return the most common data point from discrete or nominal data.
+
+``mode`` assumes discrete data, and returns a single value. This is the
+standard treatment of the mode as commonly taught in schools:
+
+    >>> mode([1, 1, 2, 3, 3, 3, 3, 4])
+    3
+
+This also works with nominal (non-numeric) data:
+
+    >>> mode(["red", "blue", "blue", "red", "green", "red", "red"])
+    'red'
+
+If there are multiple modes with same frequency, return the first one
+encountered:
+
+    >>> mode(['red', 'red', 'green', 'blue', 'blue'])
+    'red'
+
+If *data* is empty, ``mode``, raises StatisticsError.
+
+statistics.stdev
+Return the square root of the sample variance.
+
+See ``variance`` for arguments and other details.
+
+>>> stdev([1.5, 2.5, 2.5, 2.75, 3.25, 4.75])
+1.0810874155219827
+
+statistics.quantiles
+Divide *data* into *n* continuous intervals with equal probability.
+
+Returns a list of (n - 1) cut points separating the intervals.
+
+Set *n* to 4 for quartiles (the default).  Set *n* to 10 for deciles.
+Set *n* to 100 for percentiles which gives the 99 cuts points that
+separate *data* in to 100 equal sized groups.
+
+The *data* can be any iterable containing sample.
+The cut points are linearly interpolated between data points.
+
+If *method* is set to *inclusive*, *data* is treated as population
+data.  The minimum value is treated as the 0th percentile and the
+maximum value is treated as the 100th percentile.
